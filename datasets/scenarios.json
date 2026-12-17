@@ -1,0 +1,2501 @@
+[
+  {
+    "id": "chain",
+    "title": "Incidente multietapa",
+    "description": "Cinco hipótesis relacionadas, mismo activo y origen, en orden temporal.",
+    "case": {
+      "name": "Incidente multietapa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "many_ports",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: many_ports"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "scan_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: scan_pattern"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600300,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600310,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "successful_login",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600600,
+          "detail": "Observación sintética de laboratorio: successful_login"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "unapproved_login",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600610,
+          "detail": "Observación sintética de laboratorio: unapproved_login"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "privilege_change",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600900,
+          "detail": "Observación sintética de laboratorio: privilege_change"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "unapproved_change",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600910,
+          "detail": "Observación sintética de laboratorio: unapproved_change"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "mass_file_changes",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795601200,
+          "detail": "Observación sintética de laboratorio: mass_file_changes"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "unexpected_encryption",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795601210,
+          "detail": "Observación sintética de laboratorio: unexpected_encryption"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "ransom_note",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795601220,
+          "detail": "Observación sintética de laboratorio: ransom_note"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "port_scan",
+          "status": "supported"
+        },
+        {
+          "asset": "servidor-lab",
+          "threat": "brute_force",
+          "status": "supported"
+        },
+        {
+          "asset": "servidor-lab",
+          "threat": "unauthorized_access",
+          "status": "supported"
+        },
+        {
+          "asset": "servidor-lab",
+          "threat": "privilege_escalation",
+          "status": "supported"
+        },
+        {
+          "asset": "servidor-lab",
+          "threat": "ransomware",
+          "status": "supported"
+        }
+      ],
+      "path": [
+        "port_scan",
+        "brute_force",
+        "unauthorized_access",
+        "privilege_escalation",
+        "ransomware"
+      ],
+      "overall_risk": "critical"
+    },
+    "expected_text": "Cadena de cinco etapas y riesgo crítico."
+  },
+  {
+    "id": "clean",
+    "title": "Sin observaciones",
+    "description": "Control negativo: ausencia de información, no ausencia de amenazas.",
+    "case": {
+      "name": "Sin observaciones",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": []
+    },
+    "expected": {
+      "supported_count": 0,
+      "overall_risk": "undetermined",
+      "chain_count": 0
+    },
+    "expected_text": "Todas las hipótesis desconocidas."
+  },
+  {
+    "id": "conflict",
+    "title": "Observaciones contradictorias",
+    "description": "Dos observaciones incompatibles sobre intentos fallidos.",
+    "case": {
+      "name": "Observaciones contradictorias",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "no",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600020,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "brute_force",
+          "status": "conflict"
+        }
+      ],
+      "overall_risk": "undetermined"
+    },
+    "expected_text": "Conflicto, no diagnóstico respaldado."
+  },
+  {
+    "id": "negative",
+    "title": "Fuerza bruta contradicha",
+    "description": "Se verificó explícitamente que no hubo múltiples intentos fallidos.",
+    "case": {
+      "name": "Fuerza bruta contradicha",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "no",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "brute_force",
+          "status": "contradicted"
+        }
+      ]
+    },
+    "expected_text": "Reglas de fuerza bruta contradichas."
+  },
+  {
+    "id": "critical_asset",
+    "title": "Activo crítico",
+    "description": "Mismas evidencias de fuerza bruta, activo crítico.",
+    "case": {
+      "name": "Activo crítico",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "critical"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "brute_force",
+          "status": "supported"
+        }
+      ],
+      "overall_risk": "critical"
+    },
+    "expected_text": "Riesgo elevado a crítico por criticidad del activo."
+  },
+  {
+    "id": "different_origins",
+    "title": "Orígenes distintos",
+    "description": "Escaneo y fuerza bruta en un activo pero desde orígenes diferentes.",
+    "case": {
+      "name": "Orígenes distintos",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "many_ports",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: many_ports"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "scan_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: scan_pattern"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.99",
+          "time": 1795600300,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.99",
+          "time": 1795600310,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "port_scan",
+          "status": "supported"
+        },
+        {
+          "asset": "servidor-lab",
+          "threat": "brute_force",
+          "status": "supported"
+        }
+      ],
+      "chain_count": 0
+    },
+    "expected_text": "Dos hipótesis respaldadas, sin correlación."
+  },
+  {
+    "id": "different_assets",
+    "title": "Activos separados",
+    "description": "Los indicadores de una misma amenaza están repartidos en dos equipos.",
+    "case": {
+      "name": "Activos separados",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        },
+        {
+          "id": "servidor-02",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-02",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "supported_count": 0,
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "brute_force",
+          "status": "suspicious"
+        },
+        {
+          "asset": "servidor-02",
+          "threat": "brute_force",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "No combina evidencia de activos distintos."
+  },
+  {
+    "id": "late",
+    "title": "Fuera de ventana temporal",
+    "description": "Dos etapas con más de una hora de separación.",
+    "case": {
+      "name": "Fuera de ventana temporal",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "many_ports",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: many_ports"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "scan_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: scan_pattern"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795607200,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795607210,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "chain_count": 0
+    },
+    "expected_text": "No hay correlación temporal."
+  },
+  {
+    "id": "reverse",
+    "title": "Orden temporal inverso",
+    "description": "Fuerza bruta ocurre antes de un escaneo posterior.",
+    "case": {
+      "name": "Orden temporal inverso",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "many_ports",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600300,
+          "detail": "Observación sintética de laboratorio: many_ports"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "scan_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600310,
+          "detail": "Observación sintética de laboratorio: scan_pattern"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "chain_count": 0
+    },
+    "expected_text": "No hay cadena en el orden permitido."
+  },
+  {
+    "id": "unknown_origin",
+    "title": "Origen no registrado",
+    "description": "Dos etapas compatibles sin un origen conocido.",
+    "case": {
+      "name": "Origen no registrado",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "many_ports",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: many_ports"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "scan_pattern",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: scan_pattern"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600300,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600310,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "chain_count": 0
+    },
+    "expected_text": "No hay correlación por origen."
+  },
+  {
+    "id": "positive_port_scan",
+    "title": "Escaneo de puertos — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Escaneo de puertos — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "many_ports",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: many_ports"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "scan_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: scan_pattern"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "port_scan",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Escaneo de puertos respaldada por una regla."
+  },
+  {
+    "id": "partial_port_scan",
+    "title": "Escaneo de puertos — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Escaneo de puertos — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "many_ports",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: many_ports"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "port_scan",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Escaneo de puertos sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_brute_force",
+    "title": "Fuerza bruta — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Fuerza bruta — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "same_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: same_origin"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "brute_force",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Fuerza bruta respaldada por una regla."
+  },
+  {
+    "id": "partial_brute_force",
+    "title": "Fuerza bruta — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Fuerza bruta — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "failed_logins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: failed_logins"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "brute_force",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Fuerza bruta sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_dos",
+    "title": "Denegación de servicio (DoS) — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Denegación de servicio (DoS) — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "high_traffic",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: high_traffic"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "service_unavailable",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: service_unavailable"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "single_origin",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600020,
+          "detail": "Observación sintética de laboratorio: single_origin"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "dos",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Denegación de servicio (DoS) respaldada por una regla."
+  },
+  {
+    "id": "partial_dos",
+    "title": "Denegación de servicio (DoS) — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Denegación de servicio (DoS) — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "high_traffic",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: high_traffic"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "dos",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Denegación de servicio (DoS) sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_ddos",
+    "title": "Denegación distribuida (DDoS) — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Denegación distribuida (DDoS) — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "high_traffic",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: high_traffic"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "service_unavailable",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: service_unavailable"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "many_origins",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600020,
+          "detail": "Observación sintética de laboratorio: many_origins"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "ddos",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Denegación distribuida (DDoS) respaldada por una regla."
+  },
+  {
+    "id": "partial_ddos",
+    "title": "Denegación distribuida (DDoS) — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Denegación distribuida (DDoS) — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "high_traffic",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: high_traffic"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "ddos",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Denegación distribuida (DDoS) sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_sql_injection",
+    "title": "Inyección SQL — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Inyección SQL — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "sql_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: sql_pattern"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "sql_error",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: sql_error"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "sql_injection",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Inyección SQL respaldada por una regla."
+  },
+  {
+    "id": "partial_sql_injection",
+    "title": "Inyección SQL — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Inyección SQL — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "sql_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: sql_pattern"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "sql_injection",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Inyección SQL sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_xss",
+    "title": "Cross-site scripting (XSS) — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Cross-site scripting (XSS) — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "script_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: script_pattern"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "untrusted_render",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: untrusted_render"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "xss",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Cross-site scripting (XSS) respaldada por una regla."
+  },
+  {
+    "id": "partial_xss",
+    "title": "Cross-site scripting (XSS) — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Cross-site scripting (XSS) — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "script_pattern",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: script_pattern"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "xss",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Cross-site scripting (XSS) sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_arp_spoofing",
+    "title": "ARP spoofing — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "ARP spoofing — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "mac_change",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: mac_change"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "arp_anomaly",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: arp_anomaly"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "arp_spoofing",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "ARP spoofing respaldada por una regla."
+  },
+  {
+    "id": "partial_arp_spoofing",
+    "title": "ARP spoofing — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "ARP spoofing — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "mac_change",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: mac_change"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "arp_spoofing",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "ARP spoofing sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_mitm",
+    "title": "Intermediario (MITM) — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Intermediario (MITM) — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "certificate_mismatch",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: certificate_mismatch"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "traffic_interception",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: traffic_interception"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "mitm",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Intermediario (MITM) respaldada por una regla."
+  },
+  {
+    "id": "partial_mitm",
+    "title": "Intermediario (MITM) — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Intermediario (MITM) — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "certificate_mismatch",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: certificate_mismatch"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "mitm",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Intermediario (MITM) sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_ransomware",
+    "title": "Ransomware — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Ransomware — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "mass_file_changes",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: mass_file_changes"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "unexpected_encryption",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: unexpected_encryption"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "ransom_note",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600020,
+          "detail": "Observación sintética de laboratorio: ransom_note"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "ransomware",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Ransomware respaldada por una regla."
+  },
+  {
+    "id": "partial_ransomware",
+    "title": "Ransomware — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Ransomware — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "mass_file_changes",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: mass_file_changes"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "ransomware",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Ransomware sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_phishing",
+    "title": "Phishing — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Phishing — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "deceptive_sender",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: deceptive_sender"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "credential_request",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: credential_request"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "suspicious_link",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600020,
+          "detail": "Observación sintética de laboratorio: suspicious_link"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "phishing",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Phishing respaldada por una regla."
+  },
+  {
+    "id": "partial_phishing",
+    "title": "Phishing — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Phishing — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "deceptive_sender",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: deceptive_sender"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "phishing",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Phishing sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_exfiltration",
+    "title": "Exfiltración de datos — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Exfiltración de datos — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "outbound_spike",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: outbound_spike"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "unapproved_destination",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: unapproved_destination"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "sensitive_data",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600020,
+          "detail": "Observación sintética de laboratorio: sensitive_data"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "exfiltration",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Exfiltración de datos respaldada por una regla."
+  },
+  {
+    "id": "partial_exfiltration",
+    "title": "Exfiltración de datos — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Exfiltración de datos — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "outbound_spike",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: outbound_spike"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "exfiltration",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Exfiltración de datos sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_privilege_escalation",
+    "title": "Escalada de privilegios — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Escalada de privilegios — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "privilege_change",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: privilege_change"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "unapproved_change",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: unapproved_change"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "privilege_escalation",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Escalada de privilegios respaldada por una regla."
+  },
+  {
+    "id": "partial_privilege_escalation",
+    "title": "Escalada de privilegios — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Escalada de privilegios — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "privilege_change",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: privilege_change"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "privilege_escalation",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Escalada de privilegios sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_backdoor",
+    "title": "Puerta trasera — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Puerta trasera — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "unknown_service",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: unknown_service"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "persistence_change",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: persistence_change"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "unapproved_service",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600020,
+          "detail": "Observación sintética de laboratorio: unapproved_service"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "backdoor",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Puerta trasera respaldada por una regla."
+  },
+  {
+    "id": "partial_backdoor",
+    "title": "Puerta trasera — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Puerta trasera — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "unknown_service",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: unknown_service"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "backdoor",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Puerta trasera sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_unauthorized_access",
+    "title": "Acceso no autorizado — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "Acceso no autorizado — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "successful_login",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: successful_login"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "unapproved_login",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: unapproved_login"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "unauthorized_access",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "Acceso no autorizado respaldada por una regla."
+  },
+  {
+    "id": "partial_unauthorized_access",
+    "title": "Acceso no autorizado — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "Acceso no autorizado — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "successful_login",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: successful_login"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "unauthorized_access",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "Acceso no autorizado sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "positive_dns_spoofing",
+    "title": "DNS spoofing — evidencia completa",
+    "description": "Se proporcionan todas las condiciones de una regla.",
+    "case": {
+      "name": "DNS spoofing — evidencia completa",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "dns_mismatch",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: dns_mismatch"
+        },
+        {
+          "asset": "servidor-lab",
+          "indicator": "dns_redirect",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600010,
+          "detail": "Observación sintética de laboratorio: dns_redirect"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "dns_spoofing",
+          "status": "supported"
+        }
+      ]
+    },
+    "expected_text": "DNS spoofing respaldada por una regla."
+  },
+  {
+    "id": "partial_dns_spoofing",
+    "title": "DNS spoofing — evidencia parcial",
+    "description": "Solo se proporciona un indicador; el resto es desconocido.",
+    "case": {
+      "name": "DNS spoofing — evidencia parcial",
+      "assets": [
+        {
+          "id": "servidor-lab",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "servidor-lab",
+          "indicator": "dns_mismatch",
+          "status": "yes",
+          "origin": "192.0.2.17",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio: dns_mismatch"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "servidor-lab",
+          "threat": "dns_spoofing",
+          "status": "suspicious"
+        }
+      ]
+    },
+    "expected_text": "DNS spoofing sospechosa; debe solicitar más información."
+  },
+  {
+    "id": "malware_full",
+    "title": "Malware — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Malware",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "malware_alert",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "unexpected_execution",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "malware",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "malware_partial",
+    "title": "Malware — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Malware",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "malware_alert",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "malware",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "weak_password_full",
+    "title": "Contraseñas débiles — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Contraseñas débiles",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "weak_credentials",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "no_mfa",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "weak_password",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "weak_password_partial",
+    "title": "Contraseñas débiles — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Contraseñas débiles",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "weak_credentials",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "weak_password",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "insecure_wifi_full",
+    "title": "WiFi inseguro — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "WiFi inseguro",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "wifi_weak_encryption",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "wifi_untrusted_access",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "insecure_wifi",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "insecure_wifi_partial",
+    "title": "WiFi inseguro — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "WiFi inseguro",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "wifi_weak_encryption",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "insecure_wifi",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "social_engineering_full",
+    "title": "Ingeniería social — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Ingeniería social",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "identity_pressure",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "bypass_procedure",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "social_engineering",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "social_engineering_partial",
+    "title": "Ingeniería social — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Ingeniería social",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "identity_pressure",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "social_engineering",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "unpatched_full",
+    "title": "Sistemas desactualizados — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Sistemas desactualizados",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "missing_security_patch",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "exposed_asset",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "unpatched",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "unpatched_partial",
+    "title": "Sistemas desactualizados — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Sistemas desactualizados",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "missing_security_patch",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "unpatched",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "no_backups_full",
+    "title": "Falta de respaldos — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Falta de respaldos",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "important_data",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "no_recoverable_backup",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "no_backups",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "no_backups_partial",
+    "title": "Falta de respaldos — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Falta de respaldos",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "important_data",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "no_backups",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_mfa_full",
+    "title": "Ausencia de MFA — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Ausencia de MFA",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "privileged_account",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "no_mfa",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "missing_mfa",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_mfa_partial",
+    "title": "Ausencia de MFA — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Ausencia de MFA",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "privileged_account",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "missing_mfa",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "firewall_gap_full",
+    "title": "Firewall permisivo — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Firewall permisivo",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "permissive_firewall",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "unneeded_service",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "firewall_gap",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "firewall_gap_partial",
+    "title": "Firewall permisivo — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Firewall permisivo",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "permissive_firewall",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "firewall_gap",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "data_exposure_full",
+    "title": "Exposición de información sensible — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Exposición de información sensible",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "public_sensitive_data",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "access_verified",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "data_exposure",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "data_exposure_partial",
+    "title": "Exposición de información sensible — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Exposición de información sensible",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "public_sensitive_data",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "data_exposure",
+          "status": "suspicious"
+        }
+      ]
+    }
+  },
+  {
+    "id": "remote_config_full",
+    "title": "Servicio remoto sin revisión — respaldado",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Servicio remoto sin revisión",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "internal_remote_service",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        },
+        {
+          "asset": "equipo-demo",
+          "indicator": "missing_config_review",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "remote_config",
+          "status": "supported"
+        }
+      ]
+    }
+  },
+  {
+    "id": "remote_config_partial",
+    "title": "Servicio remoto sin revisión — parcial",
+    "description": "Caso sintético de prevención o incidente.",
+    "case": {
+      "name": "Servicio remoto sin revisión",
+      "assets": [
+        {
+          "id": "equipo-demo",
+          "criticality": "normal"
+        }
+      ],
+      "events": [
+        {
+          "asset": "equipo-demo",
+          "indicator": "internal_remote_service",
+          "status": "yes",
+          "origin": "unknown",
+          "time": 1795600000,
+          "detail": "Observación sintética de laboratorio"
+        }
+      ]
+    },
+    "expected": {
+      "hypotheses": [
+        {
+          "asset": "equipo-demo",
+          "threat": "remote_config",
+          "status": "suspicious"
+        }
+      ]
+    }
+  }
+]

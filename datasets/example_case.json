@@ -1,0 +1,99 @@
+{
+  "name": "Incidente multietapa",
+  "assets": [
+    {
+      "id": "servidor-lab",
+      "criticality": "normal"
+    }
+  ],
+  "events": [
+    {
+      "asset": "servidor-lab",
+      "indicator": "many_ports",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795600000,
+      "detail": "Observación sintética de laboratorio: many_ports"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "scan_pattern",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795600010,
+      "detail": "Observación sintética de laboratorio: scan_pattern"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "failed_logins",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795600300,
+      "detail": "Observación sintética de laboratorio: failed_logins"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "same_origin",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795600310,
+      "detail": "Observación sintética de laboratorio: same_origin"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "successful_login",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795600600,
+      "detail": "Observación sintética de laboratorio: successful_login"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "unapproved_login",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795600610,
+      "detail": "Observación sintética de laboratorio: unapproved_login"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "privilege_change",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795600900,
+      "detail": "Observación sintética de laboratorio: privilege_change"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "unapproved_change",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795600910,
+      "detail": "Observación sintética de laboratorio: unapproved_change"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "mass_file_changes",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795601200,
+      "detail": "Observación sintética de laboratorio: mass_file_changes"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "unexpected_encryption",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795601210,
+      "detail": "Observación sintética de laboratorio: unexpected_encryption"
+    },
+    {
+      "asset": "servidor-lab",
+      "indicator": "ransom_note",
+      "status": "yes",
+      "origin": "192.0.2.17",
+      "time": 1795601220,
+      "detail": "Observación sintética de laboratorio: ransom_note"
+    }
+  ]
+}
